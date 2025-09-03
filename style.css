@@ -1,0 +1,153 @@
+:root {
+  --bg: #0f172a;       /* dark navy background */
+  --card: #1e293b;     /* dark card background */
+  --ink: #f8fafc;      /* white text */
+  --muted: #cbd5e1;    /* gray text */
+  --accent: #38b2ac;   /* teal accent */
+  --shadow: 0 6px 20px rgba(0,0,0,.5);
+  --radius: 18px;
+  --radius-lg: 26px;
+  --maxw: 1100px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 24px; }
+
+/* Header */
+.site-header {
+  text-align: center;
+  padding: 24px 0;
+  background: #0b1324; /* dark theme background */
+  border-bottom: 1px solid #334155;
+}
+
+.logo-container {
+  display: inline-block;
+}
+
+.site-logo {
+  max-width: 220px;  /* adjust size as needed */
+  height: auto;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.4));
+  transition: transform 0.2s ease-in-out;
+}
+
+.site-logo:hover {
+  transform: scale(1.05);
+}
+
+
+/* Topbar */
+.topbar { display: flex; align-items: center; }
+.brand { display: flex; gap: 12px; color: var(--ink); text-decoration: none; }
+.brand-badge {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: linear-gradient(135deg, #8be0cc, #2b9b7d);
+  display: grid; place-items: center; font-weight: bold; box-shadow: var(--shadow);
+}
+
+/* Hero */
+.hero {
+  display: grid; gap: 24px; margin-top: 16px;
+  background: linear-gradient(135deg, #164e63, #1e293b);
+  border-radius: var(--radius-lg);
+  padding: 28px; box-shadow: var(--shadow);
+}
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 1.1fr .9fr; }
+}
+.pill {
+  display: inline-block; background: #0f172a; border: 1px solid #2d3748;
+  padding: 6px 12px; border-radius: 999px; color: var(--accent); font-weight: bold;
+}
+.verse {
+  background: rgba(56,178,172,.15); border-left: 4px solid var(--accent);
+  padding: 10px; border-radius: 10px; color: var(--muted);
+}
+.accent { color: var(--accent); }
+
+/* Buttons */
+.btn {
+  display: inline-block; padding: 10px 16px; border-radius: 14px;
+  text-decoration: none; font-weight: bold;
+  background: var(--accent); color: #fff; margin: 4px 6px 4px 0;
+}
+.btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
+
+/* Cards & sections */
+.section-card {
+  background: var(--card); border-radius: var(--radius);
+  padding: 22px; margin: 34px 0; box-shadow: var(--shadow);
+}
+.section-title { margin-top: 0; }
+
+.grid { display: grid; gap: 18px; }
+@media (min-width: 900px) {
+  .grid { grid-template-columns: repeat(12,1fr); }
+  .col-6 { grid-column: span 6; }
+}
+.card {
+  background: #0f172a; border: 1px solid #334155; border-radius: 16px; padding: 16px;
+}
+
+/* Turtle image */
+.turtle-card img {
+  max-width: 100%; height: auto;
+  border-radius: 16px; box-shadow: var(--shadow);
+}
+
+/* Downloads */
+.download {
+  display: block; padding: 12px; margin: 10px 0;
+  border: 1px dashed var(--accent); border-radius: 12px;
+  background: rgba(56,178,172,.1); color: var(--ink);
+  text-decoration: none;
+
+
+/* Storybook block */
+.storybook {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .storybook {
+    grid-template-columns: 0.9fr 1.1fr; /* cover | text */
+  }
+
+
+.storybook__media img {
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  background: #0b1324;
+  border: 1px solid #334155;
+}
+
+.storybook__content .section-title {
+  margin-top: 0;
+}
+
+.storybook .cta .btn { margin-top: 6px; }
+}
+
+/* Merch */
+.merch { display: grid; gap: 16px; }
+@media (min-width: 600px) {
+  .merch { grid-template-columns: repeat(2,1fr); }
+}
+.thumb {
+  background: #164e63; aspect-ratio: 4/3;
+  display: grid; place-items: center; border-radius: 14px;
+}
+
+footer { text-align: center; color: var(--muted); margin: 42px 0 24px; }
